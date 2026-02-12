@@ -10,7 +10,7 @@ origins = ["http://localhost:8080", "http://127.0.0.1:8080"]
 
 app.add_middleware(
     CORSMiddleware,
-    # allow_origins=origins,
+    allow_origins=origins,
     allow_methods=["*"],
     allow_headers=["*"],
 )
@@ -28,6 +28,7 @@ async def ask_proxy(query: UserQuery):
     Forward the request to another backend endpoint
     """
     try:
+        print(f"Received question: {query.question}")
         # This is your "real backend" endpoint
         REAL_BACKEND_URL = "http://10.196.1.175:9001/echo360/ask"  # replace with your actual backend
 
